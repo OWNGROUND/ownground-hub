@@ -9,7 +9,7 @@ globalThis.OWNGROUND_PRODUCTS = [
     id: "roundtable",
     name: "RoundTable",
     status: "beta",
-    links: []
+    links: [{ label: "actions.website", url: "https://roundtable.ownground.co.kr" }]
   },
   {
     id: "fruitground",

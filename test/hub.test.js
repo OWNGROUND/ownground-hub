@@ -80,12 +80,12 @@ test("English Hero v1.1 is present in the language pack", async () => {
   assert.equal(en.hero.description, "We understand the core of each problem and connect people, information, and technology to help people make better decisions and take action.");
 });
 
-test("only the verified MOP introduction URL is active", async () => {
+test("verified MOP and RoundTable URLs are active", async () => {
   await import("../src/data/products.js");
   const products = globalThis.OWNGROUND_PRODUCTS;
   assert.deepEqual(products.map(({ name }) => name), ["MOP", "RoundTable", "FRUITGROUND"]);
   assert.deepEqual(products.map(({ status }) => status), ["flagship", "beta", "comingSoon"]);
-  assert.deepEqual(products.flatMap(({ links }) => links.map(({ url }) => url)), ["https://ownground.kr"]);
+  assert.deepEqual(products.flatMap(({ links }) => links.map(({ url }) => url)), ["https://ownground.kr", "https://roundtable.ownground.co.kr"]);
 });
 
 test("Korea-only RoundTable beta notice is separate and has no application URL", async () => {
